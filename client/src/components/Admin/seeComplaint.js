@@ -12,6 +12,7 @@ const SeeComplaint = () => {
     useEffect(() => {
         axios.get("/admin/getcomplaints")
             .then((response) => {
+                console.log(response.data);
                 setComplaints(response.data);
             })
             .catch((error) => {
@@ -27,7 +28,7 @@ const SeeComplaint = () => {
             <div>
                 {complaints.map((complaint) => (
                     <ComplaintCard
-                        key={complaint.id}
+                        id={complaint.complaint_id}
                         name={complaint.name}
                         description={complaint.complaint_details}
                         date={complaint.complaint_date}
