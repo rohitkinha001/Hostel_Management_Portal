@@ -7,7 +7,7 @@ import { getToken } from "../SignIn_SignUp/Sessions";
 import noDataPic from "../../images/Asset 8.svg";
 import screenSpinner from "../../images/2300-spinner.gif";
 import PayFeesModal from "./PayFeesModal";
-
+import FeesHistorySection from "./FeesHistorySection";
 function FeesSection(props) {
     const navigate = useNavigate();
     const [startCount, setStartCount] = useState(1);
@@ -15,8 +15,11 @@ function FeesSection(props) {
     const [user, setUser] = useState({});
     const [limit, setLimit] = useState(5);
     const [fees_records, setFeesRecords] = useState([]);
+    const [fees_records_all, setFeesRecordsAll] = useState([]);
+    const [pending_fees, setPendingFees] = useState([]);
 
-
+    
+    
     function range(start, end) {
         return Array(end - start + 1)
             .fill()
@@ -68,6 +71,24 @@ function FeesSection(props) {
       .catch((err) => console.log(err));
   }, []);
 
+    useEffect(() => {
+        axios
+            .get("/get-fees-history", {
+                headers: {
+                    Authorization: getToken(),
+                },
+            })
+            .then((response) => {
+                if (response.data === 1) {
+                    navigate("/logout");
+                } else {
+                    setFeesRecordsAll(response.data.results);
+                    setIsFetching(false);
+                }
+            })
+            .catch((err) => console.log(err));
+    }, []);
+
     return (
         <>
             <DashboardNavBar currentFlag={0} />
@@ -82,7 +103,7 @@ function FeesSection(props) {
                                 <a href="" className="block py-2 px-6 hover:bg-gray-700">Pending Fees</a>
                             </li>
                             <li className="mb-4">
-                                <a href="#" className="block py-2 px-6 hover:bg-gray-700">Fees History</a>
+                                <a href="/fees-section-fees-history" className="block py-2 px-6 hover:bg-gray-700">Fees History</a>
                             </li>
                         </ul>
                     </div>
